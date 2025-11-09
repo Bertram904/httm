@@ -20,6 +20,30 @@ public class CloudService {
         ));
     }
 
+    public String uploadSingleFile(File fileToUpload, String publicId) throws IOException {
+        if (fileToUpload == null || !fileToUpload.exists()) {
+            throw new IOException("File does not exist or is null: " + fileToUpload);
+        }
+
+        Map uploadOptions = ObjectUtils.asMap(
+                "public_id", publicId,
+                "overwrite", true,
+                "resource_type", getResourceType(fileToUpload.getName()) // Tự động phát hiện "image" hoặc "raw"
+        );
+
+        Map result = cloudinary.uploader().upload(fileToUpload, uploadOptions);
+
+        String url = (String) result.get("secure_url");
+        if (url == null) {
+            throw new IOException("Cloudinary upload failed, secure_url is null.");
+        }
+
+        uploadedUrls.put(fileToUpload.getName(), url);
+        System.out.println("Uploaded single file: " + url);
+
+        return url;
+    }
+
     public String uploadFile(String localPath, String datasetId) throws IOException {
         File folder = new File(localPath);
         if (!folder.exists()) throw new IOException("Folder not exist! " + localPath);

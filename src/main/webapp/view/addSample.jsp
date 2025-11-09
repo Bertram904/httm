@@ -5,7 +5,10 @@
   Time: 17:00
   To change this template use File | Settings | File Templates.
 --%>
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page import="org.example.demo.model.Admin"  contentType="text/html;charset=UTF-8" language="java" %>
+<%
+    Admin admin = (Admin) session.getAttribute("admin");
+%>
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -116,7 +119,6 @@
     </style>
 </head>
 <body>
-
 <div class="sidebar">
     <h4 class="px-3 mb-4 text-uppercase fw-bold">Manage</h4>
     <a href="${pageContext.request.contextPath}/home"><i class="fas fa-home me-2"></i> Home</a>
@@ -140,7 +142,7 @@
     <div class="container-fluid">
         <span class="navbar-brand mb-0 h1"><i class="fas fa-shield-alt me-2"></i> TrafficSignDetection</span>
         <div class="ms-auto d-flex align-items-center gap-3">
-            <span class="text-secondary"><i class="fas fa-user-circle me-1"></i> Tuan Anh Ngo</span>
+            <span class="text-secondary"><i class="fas fa-user-circle me-1"></i> <%= admin.getFullName() %></span>
             <a href="${pageContext.request.contextPath}/logout" class="btn btn-primary btn-sm">Logout</a>
         </div>
     </div>
@@ -248,11 +250,10 @@
 
         if (zipFile.files.length === 0) {
             alert("Please select a .zip file before uploading.");
-            event.preventDefault(); // Ngăn form gửi đi
+            event.preventDefault();
             return false;
         }
 
-        // 1. Thay đổi giao diện
         submitButton.disabled = true;
         submitButton.innerHTML = '<i class="fas fa-cog fa-spin me-2"></i> Processing...';
         cancelButton.disabled = true;

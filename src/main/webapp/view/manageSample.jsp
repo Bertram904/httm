@@ -20,7 +20,6 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* Essential simplified styles (same as previous JSP for consistency) */
         body {
             font-family: sans-serif;
             background-color: #f8f9fa;
@@ -104,7 +103,7 @@
     <div class="container-fluid">
         <span class="navbar-brand mb-0 h1"><i class="fas fa-shield-alt me-2"></i> TrafficSignDetection</span>
         <div class="ms-auto d-flex align-items-center gap-3">
-            <span class="text-secondary"><i class="fas fa-user-circle me-1"></i> Tuan Anh Ngo</span>
+            <span class="text-secondary"><i class="fas fa-user-circle me-1"></i><%= admin.getFullName() %></span>
             <a href="${pageContext.request.contextPath}/logout" class="btn btn-primary btn-sm">Logout</a>
         </div>
     </div>
@@ -144,7 +143,7 @@
 
         <div class="card shadow-sm">
             <div class="card-header bg-white fw-bold">
-                List of Traffic Samples (${empty samples ? 0 : samples.size()})
+                <!--List of Traffic Samples (${empty samples ? 0 : samples.size()})-->
             </div>
             <div class="card-body">
                 <div class="table-responsive">

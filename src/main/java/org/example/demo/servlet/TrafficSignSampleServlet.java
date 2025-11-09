@@ -82,37 +82,24 @@ public class TrafficSignSampleServlet extends HttpServlet {
             Part filePart = request.getPart("zipFile");
             Admin adminUpload = (Admin) request.getSession().getAttribute("admin");
             if (filePart == null || filePart.getSize() == 0) {
-                request.setAttribute("error", "Vui lòng chọn một file .zip để upload.");
+                request.setAttribute("error", "select zip file");
                 request.getRequestDispatcher(addJSP).forward(request, response);
                 return;
             }
-            if (adminUpload == null) {
-                request.setAttribute("error", "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.");
-                request.getRequestDispatcher("/view/login.jsp").forward(request, response);
-                return;
-            }
-            String datasetId = "DTS01";
-            String datasetName = "Traffic Sign Dataset";
 
             //Luu tam
             String fileName = filePart.getSubmittedFileName();
             zipFile = new File(tempDir, fileName);
             filePart.write(zipFile.getAbsolutePath());
-            System.out.println("File tạm đã được lưu tại: " + zipFile.getAbsolutePath());
+            System.out.println("temp save at: " + zipFile.getAbsolutePath());
             extractFolder = new File(tempDir, fileName.replace(".zip", ""));
-            sampleService.processUpload(zipFile, datasetId, datasetName, adminUpload);
+            sampleService.processUpload(zipFile, adminUpload);
             response.sendRedirect(request.getContextPath() + "/sign-sample");
 
         } catch (Exception e) {
             e.printStackTrace();
-            request.setAttribute("error", "Upload thất bại: " + e.getMessage());
+            request.setAttribute("error", "Upload failed: " + e.getMessage());
             request.getRequestDispatcher(addJSP).forward(request, response);
-        } finally {
-            if (fileService != null) {
-                System.out.println("Đang dọn dẹp file tạm...");
-                fileService.cleanUpFile(zipFile);
-                fileService.cleanUpFile(extractFolder);
-            }
         }
     }
 }

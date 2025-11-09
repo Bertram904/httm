@@ -1,5 +1,7 @@
 package org.example.demo.model;
 
+// Dau tien phai khoanh vung cai cho co bien bao/sau do cat tung bien bao ra roi gan nhan
+
 public class Admin {
     private String id;
     private String username;

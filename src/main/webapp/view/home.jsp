@@ -105,7 +105,7 @@
         <i class="fas fa-font me-2"></i> Character Manage <i class="fas fa-chevron-down float-end mt-1"></i>
     </a>
     <div class="collapse submenu" id="charMenu">
-        <a href="/character/char-sample"><i class="fas fa-arrow-right me-2"></i> Manage Sample</a>
+        <a href="${pageContext.request.contextPath}/char-sample"><i class="fas fa-arrow-right me-2"></i> Manage Sample</a>
     </div>
 </div>
 
