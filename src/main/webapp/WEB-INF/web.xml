@@ -4,7 +4,9 @@
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
          version="6.0">
     <display-name>Traffic Sign System</display-name>
+
     <welcome-file-list>
-        <welcome-file>view/login.jsp</welcome-file>
+        <welcome-file>app/home</welcome-file>
     </welcome-file-list>
+
 </web-app>

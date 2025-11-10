@@ -1,92 +1,75 @@
 package org.example.demo.service;
 
-import org.example.demo.model.MetadataSample;
-
+import java.io.BufferedInputStream;
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.nio.file.FileVisitResult;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.SimpleFileVisitor;
-import java.nio.file.attribute.BasicFileAttributes;
-import java.util.ArrayList;
-import java.util.List;
+import java.nio.file.StandardCopyOption;
+import java.util.Comparator;
+import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
 public class FileService {
-    private static final String tmp = System.getProperty("java.io.tmpdir");
 
-    public FileService() {
-        File file = new File(tmp);
-        if (!file.exists()) {
-            file.mkdir();
+    public File unzipFile(File zipFile, String destDir) throws IOException {
+        File destFolder = new File(destDir);
+        if (!destFolder.exists()) {
+            destFolder.mkdirs();
         }
-    }
-
-    // Giai nen File Zip
-    public void unzipFile(File zipFile) throws IOException {
-        File destDir = new File(System.getProperty("java.io.tmpdir"), zipFile.getName().replace(".zip", ""));
-        if (!destDir.exists()) {
-            destDir.mkdir();
-        }
-
-        try (ZipInputStream zis = new ZipInputStream(new FileInputStream(zipFile))) {
-            ZipEntry entry;
-            while ((entry = zis.getNextEntry()) != null) {
-                File newFile = new File(destDir, entry.getName());
-                //ton tai thu muc cha
-                if (entry.isDirectory()) {
-                    newFile.mkdir();
-                } else {
-                    // tao thu muc cha
-                    File parent = newFile.getParentFile();
-                    if (parent != null && !parent.exists()) {
-                        parent.mkdirs();
-                    }
-                    //ghi
-                    try (FileOutputStream fos = new FileOutputStream(newFile)) {
-                        byte[] buffer = new byte[1024];
-                        int len;
-                        while ((len = zis.read(buffer)) != -1) {
-                            fos.write(buffer, 0, len);
-                        }
-                    }
+        try (ZipInputStream zis = new ZipInputStream(new BufferedInputStream(new FileInputStream(zipFile)))) {
+            ZipEntry zipEntry;
+            while ((zipEntry = zis.getNextEntry()) != null) {
+                if (!zipEntry.isDirectory()) {
+                    File newFile = new File(destFolder, zipEntry.getName());
+                    newFile.getParentFile().mkdirs();
+                    Files.copy(zis, newFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
                 }
                 zis.closeEntry();
             }
         }
+        return destFolder;
     }
 
-    //Don dep File
-    public void cleanUpFile(File zipFile) {
-        if (!zipFile.exists() || zipFile == null) {
-            return;
-        }
+    public void collectFilesRecursively(File dir, Map<String, File> imageMap, Map<String, File> labelMap) {
+        File[] files = dir.listFiles();
+        if (files == null) return;
 
-        try {
-            if (zipFile.isDirectory()) {
-                //Xoa toan bo
-                Files.walkFileTree(zipFile.toPath(), new SimpleFileVisitor<Path>() {
-                    @Override
-                    public FileVisitResult visitFile(Path file, BasicFileAttributes a) throws IOException {
-                        Files.deleteIfExists(file);
-                        return FileVisitResult.CONTINUE;
-                    }
-                    @Override
-                    public FileVisitResult postVisitDirectory(Path dir, IOException exc) throws IOException {
-                        Files.deleteIfExists(dir);
-                        return FileVisitResult.CONTINUE;
-                    }
-                });
+        for (File file : files) {
+            if (file.isDirectory()) {
+                collectFilesRecursively(file, imageMap, labelMap);
             } else {
-                Files.deleteIfExists(zipFile.toPath());
+                String base = getBaseName(file.getName());
+                if (file.getName().endsWith(".txt")) {
+                    labelMap.put(base, file);
+                } else if (file.getName().matches(".*\\.(jpg|jpeg|png)$")) {
+                    imageMap.put(base, file);
+                }
             }
-            System.out.println("Don dep thanh cong");
-        } catch (Exception e) {
-            e.printStackTrace();
+        }
+    }
+
+    public String getBaseName(String name) {
+        int dot = name.lastIndexOf('.');
+        return (dot > 0) ? name.substring(0, dot) : name;
+    }
+
+    public void cleanUpFile(File file) {
+        if (file == null || !file.exists()) return;
+        if (file.isDirectory()) {
+            try {
+                // Xóa đệ quy thư mục
+                Files.walk(file.toPath())
+                        .sorted(Comparator.reverseOrder())
+                        .map(Path::toFile)
+                        .forEach(File::delete);
+            } catch (IOException e) {
+                System.err.println("Không thể xóa thư mục tạm: " + file.getAbsolutePath());
+            }
+        } else {
+            file.delete();
         }
     }
 }

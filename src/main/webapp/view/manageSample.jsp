@@ -1,102 +1,48 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: ngotu
-  Date: 29/10/2025
-  Time: 17:00
-  To change this template use File | Settings | File Templates.
---%>
-<%@ page import="org.example.demo.model.Admin" contentType="text/html;charset=UTF-8" language="java" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-
-<%
-    Admin admin = (Admin) session.getAttribute("admin");
-
-%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>TrafficSignDetection - Manage Samples</title>
+    <title>Manage Dataset - ${dataset.name}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* Essential simplified styles (same as previous JSP for consistency) */
-        body {
-            font-family: sans-serif;
-            background-color: #f8f9fa;
-            min-height: 100vh;
-        }
-
-        .sidebar {
-            width: 250px;
-            height: 100vh;
-            position: fixed;
-            top: 0;
-            left: 0;
-            background-color: #116bc5;
-            color: #fff;
-            padding-top: 20px;
-            z-index: 1000;
-            overflow-y: auto;
-        }
-
-        .sidebar a {
-            color: rgba(255, 255, 255, 0.8);
-            text-decoration: none;
-            display: block;
-            padding: 10px 20px;
-            transition: all 0.2s;
-        }
-
-        .sidebar a:hover,
-        .sidebar a.active {
-            color: #fff;
-            background-color: rgba(255, 255, 255, 0.15);
-        }
-
-        .sidebar .submenu a {
-            padding-left: 40px;
-        }
-
-        .main-content {
-            margin-left: 250px;
-            padding: 20px;
-        }
-
-        .navbar-custom {
-            margin-left: 250px;
-            background-color: #ffffff;
-            border-bottom: 1px solid #e9ecef;
-        }
-
-        @media (max-width: 768px) {
-            .sidebar {
-                width: 0;
-            }
-            .main-content, .navbar-custom {
-                margin-left: 0;
-            }
-        }
+        /* CSS Giao diện (Lấy từ file cũ của bạn) */
+        body { font-family: sans-serif; background-color: #f8f9fa; min-height: 100vh; }
+        .sidebar { width: 250px; height: 100vh; position: fixed; top: 0; left: 0; background-color: #116bc5; color: #fff; padding-top: 20px; z-index: 1000; overflow-y: auto; }
+        .sidebar a { color: rgba(255, 255, 255, 0.8); text-decoration: none; display: block; padding: 10px 20px; transition: all 0.2s; }
+        .sidebar a:hover, .sidebar a.active { color: #fff; background-color: rgb(144, 144, 152); }
+        .sidebar .submenu a { padding-left: 40px; }
+        .main-content { margin-left: 250px; padding: 20px; }
+        .navbar-custom { margin-left: 250px; background-color: #ffffff; border-bottom: 1px solid #e9ecef; }
+        @media (max-width: 768px) { .sidebar { width: 0; } .main-content, .navbar-custom { margin-left: 0; } }
+        /* CSS Cho thông báo */
+        .message.success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; padding: 10px; margin-bottom: 15px; border-radius: 5px; }
+        .message.error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; padding: 10px; margin-bottom: 15px; border-radius: 5px; }
+        /* CSS Cho Lưới ảnh */
+        .image-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px; }
+        .image-card { border: 1px solid #ddd; border-radius: 5px; padding: 10px; text-align: center; background-color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .image-card img { max-width: 100%; height: 150px; object-fit: contain; background-color: #eee; border-radius: 4px; margin-bottom: 10px; }
+        .image-card p { font-size: 12px; color: #555; word-break: break-all; margin: 5px 0; height: 30px; }
+        .image-card .label-form { display: flex; gap: 5px; }
+        .image-card .label-form select { flex-grow: 1; padding: 5px; }
+        .image-card .label-form button { padding: 5px 10px; font-size: 14px; }
+        .image-card .labeled { font-weight: bold; }
     </style>
 </head>
 <body>
 
 <div class="sidebar">
     <h4 class="px-3 mb-4 text-uppercase fw-bold">Manage</h4>
-    <a href="${pageContext.request.contextPath}/home"><i class="fas fa-home me-2"></i> Home</a>
-
+    <a href="${pageContext.request.contextPath}/app/home"><i class="fas fa-home me-2"></i> Home (Datasets)</a>
     <a class="d-block active" data-bs-toggle="collapse" href="#trafficMenu" role="button" aria-expanded="true" aria-controls="trafficMenu">
-        <i class="fas fa-traffic-light me-2"></i> Traffic Sign Manage <i class="fas fa-chevron-down float-end mt-1"></i>
+        <i class="fas fa-database me-2"></i> Data Workflow <i class="fas fa-chevron-down float-end mt-1"></i>
     </a>
     <div class="collapse submenu show" id="trafficMenu">
-        <a href="${pageContext.request.contextPath}/sign-sample" class="active"><i class="fas fa-arrow-right me-2"></i> Manage Sample</a>
-    </div>
-
-    <a class="d-block" data-bs-toggle="collapse" href="#charMenu" role="button" aria-expanded="false" aria-controls="charMenu">
-        <i class="fas fa-font me-2"></i> Character Manage <i class="fas fa-chevron-down float-end mt-1"></i>
-    </a>
-    <div class="collapse submenu" id="charMenu">
-        <a href="${pageContext.request.contextPath}/char-sample"><i class="fas fa-arrow-right me-2"></i> Manage Sample</a>
+        <a href="${pageContext.request.contextPath}/app/home"><i class="fas fa-arrow-right me-2"></i> Upload & Create</a>
+        <a href="${pageContext.request.contextPath}/app/labels"><i class="fas fa-arrow-right me-2"></i> Classification Labels</a>
     </div>
 </div>
 
@@ -104,87 +50,101 @@
     <div class="container-fluid">
         <span class="navbar-brand mb-0 h1"><i class="fas fa-shield-alt me-2"></i> TrafficSignDetection</span>
         <div class="ms-auto d-flex align-items-center gap-3">
-            <span class="text-secondary"><i class="fas fa-user-circle me-1"></i> Tuan Anh Ngo</span>
-            <a href="${pageContext.request.contextPath}/logout" class="btn btn-primary btn-sm">Logout</a>
         </div>
     </div>
 </nav>
 
 <div class="main-content">
     <div class="container-fluid">
-        <h2 class="mb-4 text-primary">
-            <i class="fas fa-table me-2"></i> Traffic Samples Management
-        </h2>
-        <c:if test="${not empty message}">
-            <div class="alert alert-${messageType} alert-dismissible fade show" role="alert">
-                    ${message}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
+        <c:if test="${not empty sessionScope.successMessage}">
+            <div class="message success">${sessionScope.successMessage}</div>
+            <c:remove var="successMessage" scope="session" />
         </c:if>
+        <c:if test="${not empty sessionScope.errorMessage}">
+            <div class="message error">${sessionScope.errorMessage}</div>
+            <c:remove var="errorMessage" scope="session" />
+        </c:if>
+
+        <h2 class="mb-4 text-primary">
+            <i class="fas fa-tasks me-2"></i> Quản lý Gán nhãn
+        </h2>
 
         <div class="card shadow-sm mb-4">
             <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                        <a href="${pageContext.request.contextPath}/add-sample" class="btn btn-success me-2">
-                            <i class="fas fa-plus me-2"></i> Add New Sample
-                        </a>
+                <h5 class="card-title">Dataset: <span class="fw-bold text-dark">${dataset.name}</span> <span class="text-muted">(${dataset.id})</span></h5>
+                <p class="card-text">
+                    Còn lại <strong>${unlabeledSamples.size()}</strong> ảnh chưa gán nhãn.
+                    Đã gán <strong>${labeledSamples.size()}</strong> ảnh.
+                </p>
+                <c:if test="${empty classificationLabels}">
+                    <div class="alert alert-warning">
+                        Chưa có nhãn Classification. <a href="${pageContext.request.contextPath}/app/labels">Thêm nhãn ngay</a>.
                     </div>
-                    <div class="col-md-4">
-                        <div class="input-group">
-                            <input type="text" class="form-control" placeholder="Search by ID, Name">
-                            <button class="btn btn-outline-secondary" type="button">
-                                <i class="fas fa-search"></i>
-                            </button>
-                        </div>
-                    </div>
+                </c:if>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white fw-bold">
+                <i class="fas fa-edit me-2"></i> Ảnh cần gán nhãn (${unlabeledSamples.size()})
+            </div>
+            <div class="card-body">
+                <div class="image-grid">
+                    <c:choose>
+                        <c:when test="${not empty unlabeledSamples}">
+                            <c:forEach var="sample" items="${unlabeledSamples}">
+                                <div class="image-card">
+                                    <img src="${pageContext.request.contextPath}/uploads/${sample.path}" alt="${sample.name}"
+                                         onerror="this.onerror=null; this.src='https://placehold.co/150x150/cccccc/333333?text=No+Image';">
+                                    <p>${sample.name}</p>
+
+                                    <form class="label-form" action="${pageContext.request.contextPath}/app/label" method="POST">
+                                        <input type="hidden" name="classificationId" value="${sample.id}">
+                                        <input type="hidden" name="datasetId" value="${dataset.id}">
+                                        <select name="labelId" class="form-select form-select-sm" required>
+                                            <option value="">-- Chọn nhãn --</option>
+                                            <c:forEach var="label" items="${classificationLabels}">
+                                                <option value="${label.id}">${label.name}</option>
+                                            </c:forEach>
+                                        </select>
+                                        <button type="submit" class="btn btn-sm btn-success" title="Lưu"><i class="fas fa-save"></i></button>
+                                    </form>
+                                </div>
+                            </c:forEach>
+                        </c:when>
+                        <c:otherwise>
+                            <div class="text-center text-muted p-3">Tất cả ảnh đã được gán nhãn!</div>
+                        </c:otherwise>
+                    </c:choose>
                 </div>
             </div>
         </div>
 
         <div class="card shadow-sm">
             <div class="card-header bg-white fw-bold">
-                List of Traffic Samples (${empty samples ? 0 : samples.size()})
+                <i class="fas fa-check-circle me-2"></i> Ảnh đã gán nhãn (${labeledSamples.size()})
             </div>
             <div class="card-body">
-                <div class="table-responsive">
-                    <table class="table table-hover table-striped">
-                        <thead>
-                        <tr>
-                            <th scope="col">ID</th>
-                            <th scope="col">Image</th>
-                            <th scope="col">Sample Name</th>
-                            <th scope="col">Date Uploaded</th>
-                            <th scope="col" class="text-center">Actions</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <c:choose>
-                            <c:when test="${not empty samples}">
-                                <c:forEach var="sample" items="${samples}">
-                                    <tr>
-                                        <th scope="row">${sample.id}</th>
-                                        <td style="padding: 10px;">
-                                            <img src="${sample.path}" alt="${sample.name}" style="height: 80px; width: 80px; object-fit: cover; border-radius: 4px;"
-                                                 onerror="this.onerror=null; this.src='https://placehold.co/80x80/cccccc/333333?text=No+Image';">
-                                        </td>
-                                        <td>${sample.name}</td>
-                                        <td>${sample.createdAt}</td>
-                                        <td class="text-center">
-                                            <a href="/trafficsign/view?id=${sample.id}" class="btn btn-sm btn-primary me-1" title="View"><i class="fas fa-eye"></i></a>
-                                            <button class="btn btn-sm btn-danger" title="Delete"><i class="fas fa-trash-alt"></i></button>
-                                        </td>
-                                    </tr>
-                                </c:forEach>
-                            </c:when>
-                            <c:otherwise>
-                                <tr>
-                                    <td colspan="6" class="text-center text-muted">Không có mẫu nào trong cơ sở dữ liệu.</td>
-                                </tr>
-                            </c:otherwise>
-                        </c:choose>
-                        </tbody>
-                    </table>
+                <div class="image-grid">
+                    <c:choose>
+                        <c:when test="${not empty labeledSamples}">
+                            <c:forEach var="sample" items="${labeledSamples}">
+                                <c:set var="label" value="${labelMap.get(sample.tblTrafficSignLabelId)}" />
+                                <div class="image-card">
+                                    <img src="${pageContext.request.contextPath}/uploads/${sample.path}" alt="${sample.name}"
+                                         onerror="this.onerror=null; this.src='https://placehold.co/150x150/cccccc/333333?text=No+Image';">
+                                    <p>${sample.name}</p>
+                                    <span class="badge bg-success labeled">
+                                        <c:if test="${not empty label}">${label.name}</c:if>
+                                        <c:if test="${empty label}">Nhãn không xác định</c:if>
+                                    </span>
+                                </div>
+                            </c:forEach>
+                        </c:when>
+                        <c:otherwise>
+                            <div class="text-center text-muted p-3">Chưa có ảnh nào được gán nhãn.</div>
+                        </c:otherwise>
+                    </c:choose>
                 </div>
             </div>
         </div>

@@ -1,63 +1,27 @@
 package org.example.demo.model;
 
 import java.util.Date;
-import java.util.List;
 
 public class TrafficSignSample {
     private String id;
     private String name;
+    private String path; // Đường dẫn file gốc
     private Date createdAt;
-    private String path;
-    private Admin admin;
-    private List<PositionSignLabel> pLabels;
+    private String tblTrafficSignDatasetId; // FK tới Dataset
 
-    public TrafficSignSample() {};
+    // Getters and Setters
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
 
-    public Admin getAdmin() {
-        return admin;
-    }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
 
-    public void setAdmin(Admin admin) {
-        this.admin = admin;
-    }
+    public String getPath() { return path; }
+    public void setPath(String path) { this.path = path; }
 
-    public Date getCreatedAt() {
-        return createdAt;
-    }
+    public Date getCreatedAt() { return createdAt; }
+    public void setCreatedAt(Date createdAt) { this.createdAt = createdAt; }
 
-    public void setCreatedAt(Date createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getPath() {
-        return path;
-    }
-
-    public void setPath(String path) {
-        this.path = path;
-    }
-
-    public List<PositionSignLabel> getpLabels() {
-        return pLabels;
-    }
-
-    public void setpLabels(List<PositionSignLabel> pLabels) {
-        this.pLabels = pLabels;
-    }
+    public String getTblTrafficSignDatasetId() { return tblTrafficSignDatasetId; }
+    public void setTblTrafficSignDatasetId(String tblTrafficSignDatasetId) { this.tblTrafficSignDatasetId = tblTrafficSignDatasetId; }
 }

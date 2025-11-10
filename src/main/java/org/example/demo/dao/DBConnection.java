@@ -5,7 +5,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DBConnection {
-    private static final String url = "jdbc:mysql://localhost:3306/demo";
+    private static final String url = "jdbc:mysql://localhost:3306/traffic_sign_db";
     private static final String user = "root";
     private static final String password = "Anh2210anh";
 

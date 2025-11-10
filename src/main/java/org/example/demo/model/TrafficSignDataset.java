@@ -1,62 +1,23 @@
 package org.example.demo.model;
 
-import java.util.List;
+import java.util.Date;
 
 public class TrafficSignDataset {
     private String id;
     private String name;
-    private String localPath;
-    private String cloudPath;
-    private boolean isUpdated;
-    private List<TrafficSignSample> samples;
+    private String description;
+    private Date createdAt;
 
-    public TrafficSignDataset() {};
+    // Getters and Setters
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
 
-    public String getCloudPath() {
-        return cloudPath;
-    }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
 
-    public void setCloudPath(String cloudPath) {
-        this.cloudPath = cloudPath;
-    }
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
 
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public boolean isUpdated() {
-        return isUpdated;
-    }
-
-    public void setIsUpdated(boolean updated) {
-        isUpdated = updated;
-    }
-
-    public String getLocalPath() {
-        return localPath;
-    }
-
-    public void setLocalPath(String localPath) {
-        this.localPath = localPath;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public List<TrafficSignSample> getSamples() {
-        return samples;
-    }
-
-    public void setSamples(List<TrafficSignSample> samples) {
-        this.samples = samples;
-    }
+    public Date getCreatedAt() { return createdAt; }
+    public void setCreatedAt(Date createdAt) { this.createdAt = createdAt; }
 }
